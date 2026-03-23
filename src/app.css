@@ -1,0 +1,714 @@
+/* PromptClinic — Design System
+ * Anti-AI-generated: warm palette, asymmetric, purposeful motion
+ * No purple-blue gradients, no glassmorphism, no 3-column feature grids
+ */
+
+/* ============================================
+   Fonts: DM Sans (headings) + IBM Plex Mono (code/prompts)
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@font-face {
+	font-family: 'DM Sans Fallback';
+	src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+	size-adjust: 104%;
+	ascent-override: 93%;
+	descent-override: 22%;
+	line-gap-override: 0%;
+}
+
+/* ============================================
+   Design Tokens — Light (default)
+   ============================================ */
+:root {
+	/* Warm palette — no blue/purple! Using OKLCH for perceptual uniformity */
+	--color-bg: oklch(97.5% 0.008 70);
+	--color-bg-alt: oklch(95% 0.012 70);
+	--color-surface: oklch(100% 0 0);
+	--color-surface-raised: oklch(97% 0.01 70);
+	--color-border: oklch(90% 0.015 70);
+	--color-border-strong: oklch(82% 0.02 70);
+
+	/* Text hierarchy — perceptually even steps */
+	--color-text: oklch(22% 0.015 55);
+	--color-text-secondary: oklch(47% 0.02 55);
+	--color-text-muted: oklch(65% 0.02 55);
+	--color-text-inverse: oklch(97.5% 0.008 70);
+	--color-text-on-accent: oklch(100% 0 0);
+
+	/* Accent: terracotta / warm clay */
+	--color-accent: oklch(55% 0.14 35);
+	--color-accent-hover: oklch(48% 0.14 35);
+	--color-accent-medium: oklch(75% 0.08 35);
+	--color-accent-subtle: oklch(94% 0.03 35);
+	--color-accent-text: oklch(100% 0 0);
+
+	/* Semantic */
+	--color-success: oklch(48% 0.1 145);
+	--color-success-bg: oklch(94% 0.025 145);
+	--color-warning: oklch(62% 0.14 85);
+	--color-warning-bg: oklch(96% 0.03 85);
+	--color-error: oklch(50% 0.16 25);
+	--color-error-bg: oklch(95% 0.025 25);
+	--color-info: oklch(50% 0.1 250);
+	--color-info-bg: oklch(94% 0.02 250);
+
+	/* Typography */
+	--font-heading: 'DM Sans', 'DM Sans Fallback', system-ui, -apple-system, sans-serif;
+	--font-body: 'DM Sans', 'DM Sans Fallback', system-ui, -apple-system, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', monospace;
+
+	/* Type scale: 1.25 Major Third ratio for clear hierarchy */
+	--text-xs: 0.75rem;     /* 12px */
+	--text-sm: 0.875rem;    /* 14px */
+	--text-base: 1rem;      /* 16px */
+	--text-lg: 1.25rem;     /* 20px — clear step up from base */
+	--text-xl: 1.5rem;      /* 24px — distinct from lg */
+	--text-2xl: 1.875rem;   /* 30px */
+	--text-3xl: 2.5rem;     /* 40px */
+	--text-4xl: 3rem;       /* 48px */
+
+	--leading-tight: 1.15;
+	--leading-normal: 1.55;
+	--leading-relaxed: 1.75;
+
+	/* Spacing — varied rhythm */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-10: 2.5rem;
+	--space-12: 3rem;
+	--space-16: 4rem;
+	--space-20: 5rem;
+	--space-24: 6rem;
+
+	/* Border radius */
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+	--radius-full: 9999px;
+
+	/* Shadows — subtle, warm-tinted */
+	--shadow-sm: 0 1px 2px oklch(22% 0.015 55 / 0.06);
+	--shadow-md: 0 2px 8px oklch(22% 0.015 55 / 0.08);
+	--shadow-lg: 0 4px 16px oklch(22% 0.015 55 / 0.1);
+	--shadow-focus: 0 0 0 3px var(--color-accent-subtle);
+
+	/* Transitions — purposeful */
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--duration-instant: 80ms;
+	--duration-fast: 150ms;
+	--duration-normal: 250ms;
+	--duration-slow: 400ms;
+	--duration-spin: 600ms;
+	--duration-blink: 800ms;
+	--duration-pulse: 1500ms;
+	--duration-sweep: 1800ms;
+
+	/* Animation stagger */
+	--stagger-base: 60ms;
+
+	/* Layout */
+	--max-w-content: 720px;
+	--max-w-wide: 960px;
+}
+
+/* ============================================
+   Dark Mode
+   ============================================ */
+[data-theme="dark"] {
+	--color-bg: oklch(14% 0.01 55);
+	--color-bg-alt: oklch(17% 0.012 55);
+	--color-surface: oklch(20% 0.012 55);
+	--color-surface-raised: oklch(24% 0.012 55);
+	--color-border: oklch(28% 0.015 55);
+	--color-border-strong: oklch(40% 0.02 55);
+
+	--color-text: oklch(93% 0.01 55);
+	--color-text-secondary: oklch(75% 0.015 55);
+	--color-text-muted: oklch(55% 0.015 55);
+	--color-text-inverse: oklch(14% 0.01 55);
+	--color-text-on-accent: oklch(100% 0 0);
+
+	--color-accent: oklch(65% 0.14 35);
+	--color-accent-hover: oklch(72% 0.12 35);
+	--color-accent-medium: oklch(38% 0.08 35);
+	--color-accent-subtle: oklch(25% 0.04 35);
+	--color-accent-text: oklch(100% 0 0);
+
+	--color-success: oklch(65% 0.12 145);
+	--color-success-bg: oklch(20% 0.03 145);
+	--color-warning: oklch(72% 0.14 85);
+	--color-warning-bg: oklch(22% 0.04 85);
+	--color-error: oklch(60% 0.18 25);
+	--color-error-bg: oklch(20% 0.04 25);
+	--color-info: oklch(62% 0.1 250);
+	--color-info-bg: oklch(18% 0.03 250);
+
+	--shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.2);
+	--shadow-md: 0 2px 8px oklch(0% 0 0 / 0.3);
+	--shadow-lg: 0 4px 16px oklch(0% 0 0 / 0.35);
+	--shadow-focus: 0 0 0 3px var(--color-accent-subtle);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--color-bg: oklch(14% 0.01 55);
+		--color-bg-alt: oklch(17% 0.012 55);
+		--color-surface: oklch(20% 0.012 55);
+		--color-surface-raised: oklch(24% 0.012 55);
+		--color-border: oklch(28% 0.015 55);
+		--color-border-strong: oklch(40% 0.02 55);
+
+		--color-text: oklch(93% 0.01 55);
+		--color-text-secondary: oklch(75% 0.015 55);
+		--color-text-muted: oklch(55% 0.015 55);
+		--color-text-inverse: oklch(14% 0.01 55);
+		--color-text-on-accent: oklch(100% 0 0);
+
+		--color-accent: oklch(65% 0.14 35);
+		--color-accent-hover: oklch(72% 0.12 35);
+		--color-accent-medium: oklch(38% 0.08 35);
+		--color-accent-subtle: oklch(25% 0.04 35);
+		--color-accent-text: oklch(100% 0 0);
+
+		--color-success: oklch(65% 0.12 145);
+		--color-success-bg: oklch(20% 0.03 145);
+		--color-warning: oklch(72% 0.14 85);
+		--color-warning-bg: oklch(22% 0.04 85);
+		--color-error: oklch(60% 0.18 25);
+		--color-error-bg: oklch(20% 0.04 25);
+		--color-info: oklch(62% 0.1 250);
+		--color-info-bg: oklch(18% 0.03 250);
+
+		--shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.2);
+		--shadow-md: 0 2px 8px oklch(0% 0 0 / 0.3);
+		--shadow-lg: 0 4px 16px oklch(0% 0 0 / 0.35);
+		--shadow-focus: 0 0 0 3px var(--color-accent-subtle);
+	}
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: 16px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: var(--text-base);
+	line-height: var(--leading-normal);
+	color: var(--color-text);
+	background-color: var(--color-bg);
+	min-height: 100vh;
+	transition: background-color var(--duration-normal) var(--ease-out),
+	            color var(--duration-normal) var(--ease-out);
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	color: var(--color-text);
+}
+
+h1 { font-size: var(--text-4xl); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: var(--text-2xl); letter-spacing: -0.01em; }
+h3 { font-size: var(--text-xl); }
+
+a {
+	color: var(--color-accent);
+	text-decoration: none;
+	transition: color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+	color: var(--color-accent-hover);
+}
+
+code, pre {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}
+
+button {
+	font-family: inherit;
+	cursor: pointer;
+	border: none;
+	background: none;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+/* ============================================
+   Component Styles
+   ============================================ */
+
+/* Primary button */
+.btn-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-6);
+	font-size: var(--text-base);
+	font-weight: 600;
+	color: var(--color-accent-text);
+	background-color: var(--color-accent);
+	border-radius: var(--radius-md);
+	transition: all var(--duration-fast) var(--ease-out);
+	white-space: nowrap;
+	min-height: 44px; /* touch target */
+}
+
+.btn-primary:hover {
+	background-color: var(--color-accent-hover);
+	transform: translateY(-1px);
+	box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+	transform: translateY(0);
+	box-shadow: none;
+}
+
+.btn-primary:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none;
+}
+
+.btn-primary:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* Secondary button */
+.btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-6);
+	font-size: var(--text-sm);
+	font-weight: 600;
+	color: var(--color-text);
+	background-color: transparent;
+	border: 1.5px solid var(--color-border-strong);
+	border-radius: var(--radius-md);
+	transition: all var(--duration-fast) var(--ease-out);
+	min-height: 44px; /* touch target */
+}
+
+.btn-secondary:hover {
+	background-color: var(--color-surface-raised);
+	border-color: var(--color-text-muted);
+}
+
+.btn-secondary:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* Chip / pill selector */
+.chip {
+	display: inline-flex;
+	align-items: center;
+	padding: var(--space-2) var(--space-4);
+	font-size: var(--text-sm);
+	font-weight: 600;
+	color: var(--color-text-secondary);
+	background-color: var(--color-surface);
+	border: 1.5px solid var(--color-border);
+	border-radius: var(--radius-full);
+	cursor: pointer;
+	transition: all var(--duration-fast) var(--ease-out);
+	user-select: none;
+	min-height: 40px; /* touch target */
+}
+
+.chip:hover {
+	border-color: var(--color-accent);
+	color: var(--color-accent);
+}
+
+.chip.active {
+	background-color: var(--color-accent-subtle);
+	border-color: var(--color-accent);
+	color: var(--color-accent);
+	animation: chip-select var(--duration-fast) var(--ease-out);
+}
+
+.chip:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* Card surface */
+.card {
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	padding: var(--space-6);
+	box-shadow: var(--shadow-sm);
+}
+
+/* Textarea */
+.textarea-prompt {
+	width: 100%;
+	min-height: 120px;
+	padding: var(--space-4);
+	font-family: var(--font-mono);
+	font-size: var(--text-base);
+	line-height: var(--leading-relaxed);
+	color: var(--color-text);
+	background-color: var(--color-surface);
+	border: 1.5px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	resize: vertical;
+	transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.textarea-prompt:focus {
+	outline: none;
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow-focus);
+}
+
+.textarea-prompt::placeholder {
+	color: var(--color-text-muted);
+}
+
+/* Input variant — single-line prompt field */
+.input-prompt {
+	width: 100%;
+	padding: var(--space-3);
+	font-family: var(--font-mono);
+	font-size: var(--text-base);
+	line-height: var(--leading-normal);
+	color: var(--color-text);
+	background-color: var(--color-surface);
+	border: 1.5px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.input-prompt:focus {
+	outline: none;
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow-focus);
+}
+
+.input-prompt::placeholder {
+	color: var(--color-text-muted);
+}
+
+/* Score bar */
+.score-bar {
+	height: 8px;
+	border-radius: var(--radius-full);
+	background-color: var(--color-bg-alt);
+	overflow: hidden;
+}
+
+.score-bar-fill {
+	height: 100%;
+	width: 100%;
+	border-radius: var(--radius-full);
+	transform-origin: left;
+	transform: scaleX(0);
+	transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Toast / notification */
+.toast {
+	position: fixed;
+	bottom: var(--space-6);
+	left: 50%;
+	transform: translateX(-50%) translateY(16px);
+	padding: var(--space-3) var(--space-6);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	background-color: var(--color-text);
+	color: var(--color-text-inverse);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-lg);
+	z-index: 1000;
+	opacity: 0;
+	transition: opacity var(--duration-normal) var(--ease-out),
+	            transform var(--duration-normal) var(--ease-out);
+	pointer-events: none;
+}
+
+.toast.visible {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+	pointer-events: auto;
+}
+
+/* Loading spinner */
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+.spinner {
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--color-border);
+	border-top-color: var(--color-accent);
+	border-radius: var(--radius-full);
+	animation: spin var(--duration-spin) linear infinite;
+}
+
+.spinner-sm {
+	width: 12px;
+	height: 12px;
+	border-color: currentColor;
+	border-top-color: transparent;
+}
+
+/* Typing cursor */
+@keyframes blink {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+	content: '▊';
+	animation: blink var(--duration-blink) step-end infinite;
+	color: var(--color-accent);
+	font-weight: 300;
+}
+
+/* ============================================
+   Streaming progress bar
+   ============================================ */
+@keyframes progress-sweep {
+	0%   { background-position: -200% 0; }
+	100% { background-position: 200% 0; }
+}
+
+.streaming-bar {
+	width: 100%;
+	height: 3px;
+	border-radius: var(--radius-full);
+	background: linear-gradient(
+		90deg,
+		var(--color-border) 0%,
+		var(--color-accent) 40%,
+		var(--color-accent) 60%,
+		var(--color-border) 100%
+	);
+	background-size: 200% 100%;
+	animation: progress-sweep var(--duration-sweep) linear infinite;
+	margin-bottom: var(--space-4);
+}
+
+/* Skeleton loading */
+@keyframes skeleton-pulse {
+	0%, 100% { opacity: 0.5; }
+	50% { opacity: 1; }
+}
+
+.skeleton {
+	background-color: var(--color-surface-raised);
+	border-radius: var(--radius-md);
+	animation: skeleton-pulse var(--duration-pulse) var(--ease-out) infinite;
+}
+
+.skeleton-line {
+	height: 14px;
+	margin-bottom: var(--space-3);
+	border-radius: var(--radius-sm);
+}
+
+.skeleton-line:last-child {
+	width: 60%;
+}
+
+/* ============================================
+   Entrance Animations
+   ============================================ */
+@keyframes fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes slide-up {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes scale-in {
+	from {
+		opacity: 0;
+		transform: scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes chip-select {
+	0% { transform: scale(1); }
+	50% { transform: scale(0.96); }
+	100% { transform: scale(1); }
+}
+
+@keyframes copied-pulse {
+	0% { transform: scale(1); }
+	30% { transform: scale(1.05); }
+	100% { transform: scale(1); }
+}
+
+@keyframes copy-flash {
+	0% { background-color: var(--color-surface); }
+	30% { background-color: var(--color-success-bg); }
+	100% { background-color: var(--color-surface); }
+}
+
+.phase-enter {
+	animation: fade-in var(--duration-normal) var(--ease-out);
+}
+
+.stagger-enter > * {
+	animation: slide-up var(--duration-slow) var(--ease-out) backwards;
+	animation-delay: calc(var(--i, 0) * var(--stagger-base));
+}
+
+/* ============================================
+   Copy button checkmark animation
+   ============================================ */
+.btn-copied {
+	color: var(--color-success) !important;
+	border-color: var(--color-success) !important;
+	background-color: var(--color-success-bg) !important;
+	pointer-events: none;
+	animation: copied-pulse var(--duration-normal) var(--ease-out);
+}
+
+.btn-primary.btn-copied {
+	background-color: var(--color-success) !important;
+	color: var(--color-text-on-accent) !important;
+}
+
+/* ============================================
+   Theme toggle
+   ============================================ */
+.theme-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--radius-full);
+	color: var(--color-text-secondary);
+	transition: all var(--duration-fast) var(--ease-out);
+	cursor: pointer;
+}
+
+.theme-toggle:hover {
+	background-color: var(--color-surface-raised);
+	color: var(--color-text);
+}
+
+.theme-toggle:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* ============================================
+   Skip Link (accessibility)
+   ============================================ */
+.skip-link {
+	position: absolute;
+	top: -100%;
+	left: var(--space-4);
+	padding: var(--space-3) var(--space-4);
+	background-color: var(--color-accent);
+	color: var(--color-text-on-accent);
+	font-weight: 600;
+	font-size: var(--text-sm);
+	border-radius: var(--radius-md);
+	z-index: 1000;
+	text-decoration: none;
+	transition: top var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+	top: var(--space-4);
+}
+
+/* ============================================
+   Responsive — Mobile
+   ============================================ */
+@media (max-width: 640px) {
+	:root {
+		--text-4xl: 2rem;
+		--text-3xl: 1.625rem;
+		--text-2xl: 1.375rem;
+	}
+
+	.btn-primary, .btn-secondary {
+		padding: var(--space-3) var(--space-5);
+		font-size: var(--text-sm);
+	}
+
+	.chip {
+		padding: var(--space-3) var(--space-4);
+		font-size: var(--text-sm);
+	}
+
+	.card {
+		padding: var(--space-4);
+	}
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
